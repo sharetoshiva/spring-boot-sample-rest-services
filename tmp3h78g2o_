@@ -1,0 +1,18 @@
+Index: src/main/java/com/in28minutes/springboot/controller/StudentController.java
++UTF-8
+===================================================================
+diff --git a/src/main/java/com/in28minutes/springboot/controller/StudentController.java b/src/main/java/com/in28minutes/springboot/controller/StudentController.java
+--- a/src/main/java/com/in28minutes/springboot/controller/StudentController.java
++++ b/src/main/java/com/in28minutes/springboot/controller/StudentController.java
+@@ -28,7 +28,10 @@
+ 	public List<Course> retrieveCoursesForStudent(@PathVariable String studentId) {
+ 
+ 		List<Course> courseList = studentService.retrieveCourses(studentId);
+-		return new ArrayList<Course>(courseList);
++		if (courseList == null) {
++			return new ArrayList<Course>();
++		}
++		return new ArrayList<>(courseList);
+ 	}
+ 
+ 	@PostMapping()
