@@ -28,7 +28,10 @@ public class StudentController {
     public List<Course> retrieveCoursesForStudent(@PathVariable String studentId) {
 
         List<Course> courseList = studentService.retrieveCourses(studentId);
-        return new ArrayList<Course>(courseList);
+        if (courseList == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(courseList);
     }
 
     @PostMapping()
